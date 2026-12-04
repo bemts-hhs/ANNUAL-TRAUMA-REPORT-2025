@@ -470,6 +470,9 @@ readr::write_csv(
 #### gt table of injury event counts by injury cause and TBI ----
 tbi_injury_event_gt <- tbi_injury_event_data |>
   dplyr::mutate(non_tbi_pct = Non_TBI / Total, .after = pct_tbi) |>
+  dplyr::mutate(
+    dplyr::across(c(Non_TBI:TBI, pct_tbi, Total), ~ ifelse(TBI < 6, NA, .))
+  ) |>
   gt::gt() |>
   gt::fmt_number(columns = c(Non_TBI:TBI, Total), drop_trailing_zeros = TRUE) |>
   gt::fmt_percent(columns = pct_tbi:non_tbi_pct, decimals = 2) |>
@@ -479,6 +482,11 @@ tbi_injury_event_gt <- tbi_injury_event_data |>
   ) |>
   gt::cols_merge_n_pct(col_n = TBI, col_pct = pct_tbi) |>
   gt::cols_merge_n_pct(col_n = Non_TBI, col_pct = non_tbi_pct) |>
+  gt::sub_missing(columns = c(Non_TBI, TBI, Total), rows = 7) |>
+  gt::tab_footnote(
+    footnote = small_count_message,
+    locations = gt::cells_body(columns = c(Non_TBI, TBI, Total), rows = 7)
+  ) |>
   gt::tab_footnote(
     footnote = "Format is n (% of total).",
     locations = gt::cells_column_labels(columns = Non_TBI:TBI)
@@ -633,6 +641,83 @@ escooter_ebike_data <- trauma_data_clean |>
       All_EBike
     )
   )
+
+### estimate total escooter/ebike counts and percentages by age group ----
+escooter_ebike_statistics_age <- escooter_ebike_data |>
+  dplyr::mutate(
+    Age_Group = factor(
+      dplyr::case_when(
+        is.na(Patient_Age_Years) ~ "Missing",
+        Patient_Age_Years < 10 ~ "0-9",
+        Patient_Age_Years < 20 ~ "10-19",
+        Patient_Age_Years < 30 ~ "20-29",
+        Patient_Age_Years < 40 ~ "30-39",
+        Patient_Age_Years < 50 ~ "40-49",
+        Patient_Age_Years < 60 ~ "50-59",
+        TRUE ~ "60+"
+      ),
+      levels = c(
+        "0-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60+",
+        "Missing"
+      )
+    )
+  ) |>
+  dplyr::summarize(
+    dplyr::across(
+      tidyselect::matches("all_escooter_ebike"),
+      ~ sum(., na.rm = TRUE)
+    ),
+    .by = c(Age_Group, TBI)
+  ) |>
+  dplyr::arrange(Age_Group) |>
+  tidyr::pivot_wider(
+    id_cols = Age_Group,
+    names_from = TBI,
+    values_from = All_EScooter_EBike
+  ) |>
+  dplyr::filter_out(Age_Group == "Missing") |>
+  dplyr::rename(
+    No_TBI = `FALSE`,
+    TBI = `TRUE`
+  ) |>
+  dplyr::mutate(
+    total = TBI + No_TBI,
+    pct_tbi = ifelse(total > 0, TBI / total, 0),
+    pct_total = total / sum(total)
+  )
+
+#### save the age group e-scooter/e-bike counts to disk ----
+readr::write_csv(
+  x = escooter_ebike_statistics_age,
+  file = paste0(output_folder, "/escooter_ebike_statistics_age.csv")
+)
+
+### gt table of e-scooter and e-bike injuries ----
+escooter_ebike_statistics_age_gt <- escooter_ebike_statistics_age |>
+  gt::gt() |>
+  gt::cols_label(
+    Age_Group ~ "Age Group",
+    No_TBI ~ "No TBI",
+    pct_tbi ~ "Percent TBI",
+    pct_total ~ "Percent of Total",
+    total ~ "Total"
+  ) |>
+  gt::fmt_number(columns = No_TBI:total, drop_trailing_zeros = TRUE) |>
+  gt::fmt_percent(columns = c(pct_tbi:pct_total)) |>
+  tab_style_hhs(border_cols = 2:tidyselect::last_col())
+
+##### save the escooter ebike gt table ----
+gt::gtsave(
+  data = escooter_ebike_statistics_age_gt,
+  filename = "escooter_ebike_statistics_age_gt.png",
+  path = output_folder
+)
 
 ### estimate total counts and percentages ----
 escooter_ebike_statistics <- escooter_ebike_data |>

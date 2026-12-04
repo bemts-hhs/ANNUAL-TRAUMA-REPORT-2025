@@ -9,6 +9,9 @@
 # Count of cases by trauma facility level ----
 trauma_cases_by_facility_level <- trauma_2025 |>
   dplyr::filter(!is.na(Level)) |>
+
+  # aggregate level I and II cases due to only level II facility
+  dplyr::mutate(Level = ifelse(Level %in% c("I", "II"), "I & II", Level)) |>
   injury_case_count(Level) |>
   dplyr::mutate(
     percent = n / sum(n)
@@ -39,6 +42,8 @@ gt::gtsave(
 # document the % increase in case volume by level ----
 trauma_case_level_increase <- trauma_data_clean |>
   dplyr::filter_out(is.na(Level)) |>
+  # aggregate level I and II cases due to only level II facility
+  dplyr::mutate(Level = ifelse(Level %in% c("I", "II"), "I & II", Level)) |>
   injury_case_count(Year, Level, descriptive_stats = TRUE, group = Level) |>
   dplyr::arrange(Level) |>
   dplyr::filter(Year >= 2024)
@@ -46,6 +51,8 @@ trauma_case_level_increase <- trauma_data_clean |>
 # count of incidents by definitive care facility level ----
 trauma_cases_by_def_care_level_2025 <- trauma_2025 |>
   dplyr::filter(Level %in% c("I", "II", "III", "IV"), Receiving == "Yes") |>
+  # aggregate level I and II cases due to only level II facility
+  dplyr::mutate(Level = ifelse(Level %in% c("I", "II"), "I & II", Level)) |>
   injury_case_count(Level) |>
   dplyr::mutate(
     n_label = prettyNum(n, big.mark = ","),
@@ -56,6 +63,8 @@ trauma_cases_by_def_care_level_2025 <- trauma_2025 |>
 # count of incidents by definitive care facility level over the years ----
 trauma_cases_by_def_care_level_years <- trauma_data_clean |>
   dplyr::filter(Level %in% c("I", "II", "III", "IV"), Receiving == "Yes") |>
+  # aggregate level I and II cases due to only level II facility
+  dplyr::mutate(Level = ifelse(Level %in% c("I", "II"), "I & II", Level)) |>
   injury_case_count(Year, Level, descriptive_stats = TRUE, group = Level) |>
   dplyr::arrange(Level) |>
   dplyr::mutate(
