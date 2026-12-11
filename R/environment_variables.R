@@ -18,6 +18,16 @@ trauma_data_path_2023 <- Sys.getenv("trauma_data_2023")
 trauma_data_path_2024 <- Sys.getenv("trauma_data_2024")
 trauma_data_path_2025 <- Sys.getenv("trauma_data_2025")
 
+# trauma location environment variables ----
+trauma_location_data_path_2018 <- Sys.getenv("trauma_location_data_2018")
+trauma_location_data_path_2019 <- Sys.getenv("trauma_location_data_2019")
+trauma_location_data_path_2020 <- Sys.getenv("trauma_location_data_2020")
+trauma_location_data_path_2021 <- Sys.getenv("trauma_location_data_2021")
+trauma_location_data_path_2022 <- Sys.getenv("trauma_location_data_2022")
+trauma_location_data_path_2023 <- Sys.getenv("trauma_location_data_2023")
+trauma_location_data_path_2024 <- Sys.getenv("trauma_location_data_2024")
+trauma_location_data_path_2025 <- Sys.getenv("trauma_location_data_2025")
+
 # ems environment variables ----
 ems_data_path <- Sys.getenv("ems_data_folder")
 

@@ -14,6 +14,138 @@ trauma_data_2023 <- readr::read_csv(file = trauma_data_path_2023)
 trauma_data_2024 <- readr::read_csv(file = trauma_data_path_2024)
 trauma_data_2025 <- readr::read_csv(file = trauma_data_path_2025)
 
+### trauma location data ----
+
+#### 2021 ----
+trauma_location_data_2021 <- readr::read_csv(
+  file = trauma_location_data_path_2021
+) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s*\\([^)]*\\)$", "")
+  ) |> # clean the column names to be more manageable
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s\\((?:\\w*\\s)*\\w/\\w\\)$", "")
+  ) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s-\\s|\\s/\\s", " ")
+  ) |>
+  dplyr::rename_all(~ stringr::str_replace_all(., "\\(\\w\\)\\s", "")) |>
+  dplyr::rename_all(~ stringr::str_replace_all(., "[?]$", "")) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., pattern = "[-]|/|\\s", replacement = "_")
+  ) |>
+  dplyr::mutate(
+    Facility_State_ID = ifelse(
+      grepl(pattern = "9700005", x = Facility_State_ID),
+      "9990411",
+      Facility_State_ID
+    )
+  )
+
+#### 2022 ----
+trauma_location_data_2022 <- readr::read_csv(
+  file = trauma_location_data_path_2022
+) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s*\\([^)]*\\)$", "")
+  ) |> # clean the column names to be more manageable
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s\\((?:\\w*\\s)*\\w/\\w\\)$", "")
+  ) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s-\\s|\\s/\\s", " ")
+  ) |>
+  dplyr::rename_all(~ stringr::str_replace_all(., "\\(\\w\\)\\s", "")) |>
+  dplyr::rename_all(~ stringr::str_replace_all(., "[?]$", "")) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., pattern = "[-]|/|\\s", replacement = "_")
+  ) |>
+  dplyr::mutate(
+    Facility_State_ID = ifelse(
+      grepl(pattern = "9700005", x = Facility_State_ID),
+      "9990411",
+      Facility_State_ID
+    )
+  )
+
+#### 2023 ----
+trauma_location_data_2023 <- readr::read_csv(
+  file = trauma_location_data_path_2023
+) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s*\\([^)]*\\)$", "")
+  ) |> # clean the column names to be more manageable
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s\\((?:\\w*\\s)*\\w/\\w\\)$", "")
+  ) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s-\\s|\\s/\\s", " ")
+  ) |>
+  dplyr::rename_all(~ stringr::str_replace_all(., "\\(\\w\\)\\s", "")) |>
+  dplyr::rename_all(~ stringr::str_replace_all(., "[?]$", "")) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., pattern = "[-]|/|\\s", replacement = "_")
+  ) |>
+  dplyr::mutate(
+    Facility_State_ID = ifelse(
+      grepl(pattern = "9700005", x = Facility_State_ID),
+      "9990411",
+      Facility_State_ID
+    )
+  )
+
+#### 2024 ----
+trauma_location_data_2024 <- readr::read_csv(
+  file = trauma_location_data_path_2024
+) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s*\\([^)]*\\)$", "")
+  ) |> # clean the column names to be more manageable
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s\\((?:\\w*\\s)*\\w/\\w\\)$", "")
+  ) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s-\\s|\\s/\\s", " ")
+  ) |>
+  dplyr::rename_all(~ stringr::str_replace_all(., "\\(\\w\\)\\s", "")) |>
+  dplyr::rename_all(~ stringr::str_replace_all(., "[?]$", "")) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., pattern = "[-]|/|\\s", replacement = "_")
+  ) |>
+  dplyr::mutate(
+    Facility_State_ID = ifelse(
+      grepl(pattern = "9700005", x = Facility_State_ID),
+      "9990411",
+      Facility_State_ID
+    )
+  )
+
+#### 2025 ----
+trauma_location_data_2025 <- readr::read_csv(
+  file = trauma_location_data_path_2025
+) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s*\\([^)]*\\)$", "")
+  ) |> # clean the column names to be more manageable
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s\\((?:\\w*\\s)*\\w/\\w\\)$", "")
+  ) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., "\\s-\\s|\\s/\\s", " ")
+  ) |>
+  dplyr::rename_all(~ stringr::str_replace_all(., "\\(\\w\\)\\s", "")) |>
+  dplyr::rename_all(~ stringr::str_replace_all(., "[?]$", "")) |>
+  dplyr::rename_all(
+    ~ stringr::str_replace_all(., pattern = "[-]|/|\\s", replacement = "_")
+  ) |>
+  dplyr::mutate(
+    Facility_State_ID = ifelse(
+      grepl(pattern = "9700005", x = Facility_State_ID),
+      "9990411",
+      Facility_State_ID
+    )
+  )
+
 ## union the trauma data ----
 trauma_data <- dplyr::bind_rows(
   trauma_data_2018 |>
@@ -339,9 +471,184 @@ trauma_data_prep <- trauma_data |>
     )
   )
 
+## union the trauma data location tables ----
+trauma_location_data <- dplyr::bind_rows(
+  trauma_location_data_2021 |>
+    dplyr::mutate(dplyr::across(
+      .cols = tidyselect::matches("_zip$|_fips$"),
+      ~ as.character(.)
+    )),
+  trauma_location_data_2022 |>
+    dplyr::mutate(dplyr::across(
+      .cols = tidyselect::matches("_zip$|_fips$"),
+      ~ as.character(.)
+    )),
+  trauma_location_data_2023 |>
+    dplyr::mutate(dplyr::across(
+      .cols = tidyselect::matches("_zip$|_fips$"),
+      ~ as.character(.)
+    )),
+  trauma_location_data_2024 |>
+    dplyr::mutate(dplyr::across(
+      .cols = tidyselect::matches("_zip$|_fips$"),
+      ~ as.character(.)
+    )),
+  trauma_location_data_2025 |>
+    dplyr::mutate(dplyr::across(
+      .cols = tidyselect::matches("_zip$|_fips$"),
+      ~ as.character(.)
+    ))
+)
+
+## clean up the trauma location data ----
+trauma_location_data_clean <- trauma_location_data |>
+  dplyr::mutate(
+    # Remove time portions from date columns and convert to Date format
+    dplyr::across(
+      c(
+        Incident_Date,
+        ED_Acute_Care_Admission_Date,
+        Patient_DOB
+      ),
+      ~ lubridate::mdy(stringr::str_remove_all(
+        .,
+        pattern = "\\s\\d+:\\d+:\\d+(?:\\s[AP]M)?" # Removes time portion
+      ))
+    ),
+
+    # Clean datetime columns and convert to Date-Time format
+    dplyr::across(
+      tidyselect::contains(
+        c("date_time", "datetime")
+      ),
+      ~ lubridate::mdy_hms(.) # Keeps AM/PM
+    ),
+
+    # Handle columns with time information (e.g., admission, discharge times)
+    dplyr::across(
+      tidyselect::contains(
+        c(
+          "incident_time"
+        )
+      ),
+      ~ dplyr::if_else(
+        grepl(pattern = "\\d+/\\d+/\\d+\\s", x = .),
+        lubridate::hms(stringr::str_extract(
+          string = .,
+          pattern = "\\d+:\\d+:\\d+"
+        )),
+        lubridate::hms(.)
+      )
+    )
+  ) |>
+
+  # Create a new 'Year' column based on 'ED_Acute_Care_Admission_Date'
+  dplyr::mutate(
+    Year = lubridate::year(ED_Acute_Care_Admission_Date),
+    .before = ED_Acute_Care_Admission_Date # Place 'Year' column before the admission date column
+  ) |>
+
+  # Generate a unique identifier for each incident by concatenating facility state ID, incident number, and admission date.
+  # This helps to uniquely identify each incident in the dataset.
+  dplyr::mutate(
+    Unique_Incident_ID = stringr::str_c(
+      Facility_State_ID, # Facility state identifier
+      Incident_Number, # Incident number
+      ED_Acute_Care_Admission_Date, # Emergency department admission date
+      sep = "-" # Separate the components with a hyphen
+    ),
+    .after = Incident_Number # Place the 'Unique_Incident_ID' column after 'Incident_Number'
+  ) |>
+
+  dplyr::mutate(
+    # Normalize whitespace and convert selection placeholders to NA
+    # This normalization occurs on temporary copies so PG & SAB stay untouched
+    Patient_Gender_cleaned = {
+      x <- stringr::str_squish(Patient_Gender)
+      # Intersex handling
+      x <- dplyr::if_else(
+        grepl(
+          "intersex",
+          x,
+          ignore.case = TRUE
+        ),
+        "Intersex",
+        x
+      )
+      # Non-binary handling (legacy cases)
+      x <- dplyr::if_else(
+        grepl("non[- ]?binary", x, ignore.case = TRUE),
+        "Non-binary (Intersex or Indeterminate)",
+        x
+      )
+
+      # Invalid/unrecognized → unknown
+      x <- dplyr::if_else(
+        !grepl(
+          "^(?:male|female|intersex|non[- ]?binary)",
+          x,
+          ignore.case = TRUE
+        ),
+        "Not Known/Not Recorded",
+        x
+      )
+
+      # finish by handling -Select- and not values
+      dplyr::if_else(
+        grepl("select|not\\s.+", x, ignore.case = TRUE),
+        NA_character_,
+        x
+      )
+    },
+    Sex_Assigned_at_Birth_cleaned = {
+      x <- stringr::str_squish(Sex_Assigned_at_Birth)
+      dplyr::if_else(
+        grepl("select|not\\s.+", x, ignore.case = TRUE),
+        NA_character_,
+        x
+      )
+    },
+
+    # Create unified Patient_Sex using robust matching rules
+    Patient_Sex = dplyr::case_when(
+      # If both fields are missing → unknown
+      is.na(Patient_Gender_cleaned) &
+        is.na(Sex_Assigned_at_Birth_cleaned) ~ "Not Known/Not Recorded",
+
+      # If PG missing but SAB available → use SAB
+      is.na(Patient_Gender_cleaned) &
+        !is.na(Sex_Assigned_at_Birth_cleaned) ~ Sex_Assigned_at_Birth_cleaned,
+
+      # If PG present but SAB missing → use PG
+      !is.na(Patient_Gender_cleaned) &
+        is.na(Sex_Assigned_at_Birth_cleaned) ~ Patient_Gender_cleaned,
+
+      # Otherwise, keep the cleaned gender
+      TRUE ~ Sex_Assigned_at_Birth_cleaned
+    ),
+    .after = Sex_Assigned_at_Birth
+  ) |>
+  # drop the temporary *_cleaned fields
+  dplyr::select(
+    -c(Patient_Gender_cleaned, Sex_Assigned_at_Birth_cleaned)
+  ) |>
+  # Create a unique patient ID by concatenating patient full name, date of birth, and gender.
+  # This will allow for easy identification of individual patients in the dataset.
+  dplyr::mutate(
+    Unique_Patient_ID = stringr::str_to_title(stringr::str_c(
+      Patient_Full_Name, # Patient full name
+      Patient_DOB, # Patient date of birth
+      Patient_Sex, # Patient gender
+      sep = "-" # Separate the components with a hyphen
+    )),
+    .after = Unique_Incident_ID # Place the 'Unique_Patient_ID' column after 'Unique_Incident_ID'
+  ) |>
+  dplyr::select(Unique_Incident_ID, tidyselect::matches("icd_10"))
+
 ## main file for analyses ----
 trauma_data_clean <- trauma_data_prep |>
-  dplyr::filter(Year >= 2021)
+  dplyr::filter(Year >= 2021) |> 
+  dplyr::left_join(trauma_location_data_clean, by = dplyr::join_by(Unique_Incident_ID))
 
 ## get the trauma data for the year of interest ----
 trauma_2025 <- trauma_data_prep |> dplyr::filter(Year == 2025)
